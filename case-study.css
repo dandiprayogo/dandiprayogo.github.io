@@ -1,0 +1,208 @@
+/* ============================================================
+   Case Study Page — Workflow & Task Board Lite
+   Melengkapi style.css (di-load setelahnya)
+   ============================================================ */
+
+.cs-header {
+  padding-top: calc(var(--header-h) + 60px);
+  padding-bottom: 40px;
+  border-bottom: 1px solid var(--line-soft);
+}
+
+.cs-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.82rem;
+  color: var(--text-soft);
+  margin-bottom: 32px;
+  transition: color 0.2s var(--ease);
+}
+.cs-back:hover { color: var(--gold-text); }
+.cs-back svg { width: 14px; height: 14px; }
+
+.cs-title {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  margin: 0 0 20px;
+  max-width: 780px;
+}
+
+.cs-subtitle {
+  color: var(--text-soft);
+  font-size: clamp(1rem, 1.8vw, 1.15rem);
+  line-height: 1.7;
+  max-width: 640px;
+  margin: 0 0 32px;
+}
+
+.cs-meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 20px;
+  padding-top: 24px;
+  border-top: 1px solid var(--line-soft);
+  max-width: 780px;
+}
+
+.cs-meta-item .label {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.cs-meta-item .value {
+  font-size: 0.9rem;
+  color: var(--text);
+  line-height: 1.5;
+}
+
+.cs-cover {
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  border-radius: var(--radius-lg);
+  border: 1px solid var(--line);
+  overflow: hidden;
+  background:
+    repeating-linear-gradient(45deg, var(--gold-soft) 0 12px, transparent 12px 24px),
+    var(--bg-soft);
+  display: grid;
+  place-items: center;
+  margin: 40px 0;
+  color: var(--text-dim);
+  font-size: 0.8rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+.cs-cover img { width: 100%; height: 100%; object-fit: cover; }
+
+.cs-body {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.cs-body h2 {
+  font-family: var(--font-serif);
+  font-weight: 500;
+  font-size: clamp(1.4rem, 2.8vw, 1.9rem);
+  line-height: 1.25;
+  letter-spacing: -0.01em;
+  margin: 48px 0 16px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-soft);
+}
+.cs-body h2:first-of-type {
+  border-top: 0;
+  padding-top: 0;
+  margin-top: 0;
+}
+
+.cs-body p {
+  color: var(--text-soft);
+  font-size: 1rem;
+  line-height: 1.8;
+  margin: 0 0 18px;
+}
+
+.cs-body ul {
+  padding-left: 0;
+  list-style: none;
+  margin: 0 0 24px;
+}
+
+.cs-body ul li {
+  display: grid;
+  grid-template-columns: 24px 1fr;
+  gap: 12px;
+  color: var(--text-soft);
+  font-size: 0.96rem;
+  line-height: 1.7;
+  margin-bottom: 10px;
+}
+
+.cs-body ul li::before {
+  content: "—";
+  color: var(--gold-text);
+  font-weight: 600;
+}
+
+.cs-body strong { color: var(--text); font-weight: 600; }
+
+.cs-body code {
+  font-family: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  font-size: 0.88em;
+  background: var(--bg-card);
+  border: 1px solid var(--line-soft);
+  padding: 1px 6px;
+  border-radius: 4px;
+  color: var(--gold-text);
+}
+
+.cs-callout {
+  border-left: 2px solid var(--gold);
+  padding: 16px 20px;
+  background: var(--bg-card);
+  border-radius: 0 8px 8px 0;
+  margin: 24px 0;
+  color: var(--text-soft);
+  font-size: 0.94rem;
+  line-height: 1.7;
+}
+.cs-callout strong { color: var(--text); }
+
+.cs-tradeoffs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin: 24px 0;
+}
+@media (max-width: 640px) {
+  .cs-tradeoffs { grid-template-columns: 1fr; }
+}
+
+.cs-tradeoff {
+  padding: 20px;
+  border: 1px solid var(--line-soft);
+  border-radius: var(--radius);
+  background: var(--bg-card);
+}
+
+.cs-tradeoff h4 {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold-text);
+  margin: 0 0 10px;
+}
+
+.cs-tradeoff p {
+  margin: 0;
+  font-size: 0.88rem;
+  color: var(--text-soft);
+  line-height: 1.6;
+}
+
+.cs-next {
+  margin-top: 64px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line-soft);
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.cs-next-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
