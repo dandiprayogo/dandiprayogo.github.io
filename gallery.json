@@ -1,0 +1,68 @@
+{
+  "lastUpdated": "Desember 2025",
+  "showcase": [
+    {
+      "id": "project-1",
+      "title": "Workflow & Task Board Lite",
+      "stack": "HTML · CSS · JavaScript",
+      "desc": "Aplikasi papan tugas ringan dengan filter status dan prioritas untuk merapikan alur kerja harian tanpa setup rumit.",
+      "detail": "Mendukung pencarian cepat, perubahan status instan, dan penyimpanan data contoh berbasis JSON; tampilan dibuat responsif di layar HP dan desktop.",
+      "link": "https://github.com/dandiprayogo",
+      "linkLabel": "Buka board demo",
+      "image": "project-1.webp"
+    },
+    {
+      "id": "project-2",
+      "title": "Quick Snippet & Note Overlay",
+      "stack": "Android · Kotlin / Java",
+      "desc": "Aplikasi utilitas Android berukuran ringkas untuk menyimpan dan mengambil potongan catatan atau teks berulang dengan cepat.",
+      "detail": "Fokus pada kecepatan akses, tata letak layar kecil yang tidak penuh sesak, dan alur navigasi satu tangan yang praktis.",
+      "link": "https://github.com/dandiprayogo",
+      "linkLabel": "Lihat repositori",
+      "image": "project-2.webp"
+    },
+    {
+      "id": "project-3",
+      "title": "Service Booking & Summary Previewer",
+      "stack": "Web · JavaScript · Structured Data",
+      "desc": "Antarmuka pemesanan dan ringkasan jadwal layanan yang menghitung estimasi otomatis dan menampilkan rekap data secara jelas.",
+      "detail": "Menekankan validasi input yang rapi, keterbacaan tabel/ringkasan di mobile, dan alur konfirmasi yang tidak membingungkan.",
+      "link": "https://github.com/dandiprayogo",
+      "linkLabel": "Coba previewer",
+      "image": "project-3.webp"
+    },
+    {
+      "id": "project-4",
+      "title": "Responsive Data & Catalog View",
+      "stack": "Web · HTML · CSS · JSON",
+      "desc": "Tampilan katalog dan daftar data terstruktur dengan fitur sortir dan penyaringan kategori yang tetap nyaman dibaca di berbagai ukuran layar.",
+      "detail": "Dirancang agar data mudah diperbarui dari file JSON terpisah tanpa perlu bongkar ulang struktur markup halaman.",
+      "link": "https://github.com/dandiprayogo",
+      "linkLabel": "Lihat demo",
+      "image": "project-4.webp"
+    }
+  ],
+  "archive": [
+    {
+      "title": "Snippet Overlay (eksperimen)",
+      "stack": "Android · Kotlin",
+      "date": "2025 · Android",
+      "desc": "Eksperimen overlay catatan satu tangan; fokus pada kecepatan buka-tutup dan tata letak layar kecil.",
+      "link": "https://github.com/dandiprayogo"
+    },
+    {
+      "title": "JSON Catalog Viewer",
+      "stack": "Web · Vanilla JS",
+      "date": "2025 · Web",
+      "desc": "Mini-tools untuk membaca dan menyortir katalog dari file JSON tanpa framework.",
+      "link": "https://github.com/dandiprayogo"
+    },
+    {
+      "title": "Task Board — prototipe awal",
+      "stack": "HTML · CSS · JS",
+      "date": "2024 · Web",
+      "desc": "Versi awal papan tugas dengan state JSON; menjadi dasar pengembangan Workflow & Task Board Lite.",
+      "link": "https://github.com/dandiprayogo"
+    }
+  ]
+}
