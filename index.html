@@ -14,9 +14,25 @@
   <meta name="twitter:card" content="summary_large_image" />
 
   <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="preload" as="image" href="project-1.webp" />
   <link rel="stylesheet" href="style.css" />
+
+  <!-- Cegah flash tema salah (FOUC) -->
+  <script>
+    (function () {
+      try {
+        var saved = localStorage.getItem("theme");
+        var prefersLight = window.matchMedia("(prefers-color-scheme: light)").matches;
+        if (saved === "light" || (!saved && prefersLight)) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      } catch (e) {}
+    })();
+  </script>
 </head>
 <body id="top">
+
+  <a href="#main" class="skip-link">Lewati ke konten utama</a>
 
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
@@ -26,17 +42,44 @@
         <span class="brand-mark" aria-hidden="true">D</span>
         Dandi Prayogo <span class="brand-sub">(Binbin)</span>
       </a>
+
       <nav class="nav" aria-label="Navigasi utama">
         <a href="#showcase">Showcase</a>
         <a href="#spotlight">Spotlight</a>
         <a href="#archive">Archive</a>
+        <a href="#about">About</a>
         <a href="#contact">Contact</a>
       </nav>
+
+      <div class="header-tools">
+        <button class="palette-trigger" id="paletteTrigger" type="button"
+                aria-label="Buka pencarian cepat (Ctrl+K)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+               stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>
+          </svg>
+          <span class="palette-hint">⌘K</span>
+        </button>
+
+        <button class="theme-toggle" id="themeToggle" type="button"
+                aria-label="Ganti tema" aria-pressed="false">
+          <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"/>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/>
+          </svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+               stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8Z"/>
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="main">
 
+    <!-- ================= HERO ================= -->
     <section class="hero">
       <div class="hero-texture" aria-hidden="true"></div>
       <div class="wrap">
@@ -92,10 +135,11 @@
       </div>
     </section>
 
+    <!-- ================= SHOWCASE ================= -->
     <section class="section" id="showcase">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">Selected work</p>
+          <p class="eyebrow"><span class="section-num">01</span> Selected work</p>
           <h2>Karya yang dipilih dengan sengaja.</h2>
           <p>Kumpulan proyek web dan utilitas Android yang dibangun dengan fokus pada kejelasan alur, keterbacaan kode, dan penggunaan nyata di lapangan.</p>
         </div>
@@ -104,22 +148,23 @@
       </div>
     </section>
 
+    <!-- ================= SPOTLIGHT ================= -->
     <section class="section spotlight" id="spotlight">
       <div class="wrap">
         <div class="spotlight-grid">
-          <div class="spotlight-visual reveal">
-            <span class="badge">Featured</span>
-            <img src="project-1.webp" alt="Pratinjau Workflow & Task Board Lite"
-                 width="640" height="480" loading="lazy"
+          <a class="spotlight-visual reveal" href="workflow-task-board.html" aria-label="Buka case study Workflow & Task Board Lite">
+            <span class="badge">Featured · Case study</span>
+            <img src="project-1.webp" alt="Screenshot papan tugas dengan tiga kolom dan filter status"
+                 width="640" height="480" loading="eager"
                  onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
             <div class="media-fallback media-fallback--lg" style="display:none;">
               <span>Workflow &amp; Task Board Lite</span>
               <small>preview pending</small>
             </div>
-          </div>
+          </a>
 
           <div class="spotlight-body reveal" data-delay="1">
-            <p class="eyebrow">One project, examined</p>
+            <p class="eyebrow"><span class="section-num">02</span> One project, examined</p>
             <h3>Workflow &amp; Task Board Lite</h3>
             <p>
               Proyek yang paling jelas memperlihatkan cara menyusun alur interaksi pengguna,
@@ -132,19 +177,26 @@
               <li>Responsif di layar HP maupun desktop.</li>
               <li>Struktur markup dan data yang mudah dirawat.</li>
             </ul>
-            <a class="btn" href="https://github.com/dandiprayogo" target="_blank" rel="noopener">
-              Buka repositori
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
-            </a>
+            <div class="spotlight-actions">
+              <a class="btn btn--gold" href="workflow-task-board.html">
+                Baca case study
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+              </a>
+              <a class="btn" href="https://github.com/dandiprayogo" target="_blank" rel="noopener">
+                Repositori
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 17L17 7M7 7h10v10"/></svg>
+              </a>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
+    <!-- ================= ARCHIVE ================= -->
     <section class="section" id="archive">
       <div class="wrap">
         <div class="section-head reveal">
-          <p class="eyebrow">Small tools, side experiments</p>
+          <p class="eyebrow"><span class="section-num">03</span> Small tools, side experiments</p>
           <h2>Eksplorasi dan arsip.</h2>
           <p>Eksperimen kecil, mini-tools, dan arsip karya yang mendukung alur kerja sehari-hari.</p>
         </div>
@@ -152,6 +204,7 @@
       </div>
     </section>
 
+    <!-- ================= ABOUT ================= -->
     <section class="section section--tight" id="about">
       <div class="wrap">
         <div class="about-grid">
@@ -173,18 +226,23 @@
       </div>
     </section>
 
+    <!-- ================= CLOSING ================= -->
     <section class="section closing" id="contact">
       <div class="wrap">
         <p class="eyebrow reveal">Get in touch</p>
         <h2 class="reveal" data-delay="1">Let's build something that gets used.</h2>
         <p class="reveal" data-delay="2">
-          Terbuka untuk diskusi seputar pengembangan web dan utilitas Android untuk kebutuhan remote.
-          Lihat kode dan profil lengkap di GitHub.
+          Saya paling cocok untuk: tools internal, dashboard operasional, dan aplikasi Android
+          ringan untuk workflow harian. Response dalam 1×24 jam.
         </p>
         <div class="closing-actions reveal" data-delay="3">
           <a class="btn btn--gold" href="https://github.com/dandiprayogo" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.73.5.5 5.73.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18.92-.26 1.9-.39 2.88-.39.98 0 1.96.13 2.88.39 2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.7 5.41-5.27 5.69.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.68.8.56A10.52 10.52 0 0 0 23.5 12C23.5 5.73 18.27.5 12 .5z"/></svg>
             github.com/dandiprayogo
+          </a>
+          <a class="btn" href="cv.pdf" download>
+            Download CV
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"/></svg>
           </a>
         </div>
       </div>
@@ -193,10 +251,38 @@
 
   <footer class="site-footer">
     <div class="wrap">
-      <span>© <span id="year"></span> Dandi Prayogo (Binbin). Built with plain HTML, CSS &amp; JS.</span>
-      <span><a href="#top">Kembali ke atas ↑</a></span>
+      <div class="footer-row">
+        <span>© <span id="year"></span> Dandi Prayogo (Binbin).</span>
+        <nav class="footer-nav" aria-label="Navigasi footer">
+          <a href="#showcase">Showcase</a>
+          <a href="#archive">Archive</a>
+          <a href="#about">About</a>
+          <a href="https://github.com/dandiprayogo" target="_blank" rel="noopener">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-row footer-row--muted">
+        <span>Terakhir diperbarui: <span id="footerUpdated">—</span></span>
+        <a href="https://github.com/dandiprayogo/dandiprayogo.github.io/issues" target="_blank" rel="noopener">
+          Ada bug atau saran? Buka issue →
+        </a>
+      </div>
     </div>
   </footer>
+
+  <!-- ================= COMMAND PALETTE ================= -->
+  <div class="palette" id="palette" hidden role="dialog" aria-modal="true" aria-label="Pencarian cepat">
+    <div class="palette-backdrop" data-palette-close></div>
+    <div class="palette-panel" role="combobox" aria-expanded="true" aria-haspopup="listbox">
+      <input type="text" class="palette-input" id="paletteInput" placeholder="Cari section atau proyek…"
+             autocomplete="off" spellcheck="false" aria-controls="paletteList" />
+      <ul class="palette-list" id="paletteList" role="listbox"></ul>
+      <div class="palette-foot">
+        <span><kbd>↑</kbd><kbd>↓</kbd> navigasi</span>
+        <span><kbd>Enter</kbd> buka</span>
+        <span><kbd>Esc</kbd> tutup</span>
+      </div>
+    </div>
+  </div>
 
   <script src="main.js" defer></script>
 </body>
